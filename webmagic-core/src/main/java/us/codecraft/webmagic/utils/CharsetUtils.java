@@ -45,15 +45,20 @@ public abstract class CharsetUtils {
                 // 2.1、html4.01 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
                 String metaContent = link.attr("content");
                 String metaCharset = link.attr("charset");
+                String candidate = null;
                 if (metaContent.indexOf("charset") != -1) {
                     metaContent = metaContent.substring(metaContent.indexOf("charset"), metaContent.length());
-                    charset = metaContent.split("=")[1];
-                    break;
+                    candidate = metaContent.split("=")[1];
                 }
                 // 2.2、html5 <meta charset="UTF-8" />
                 else if (StringUtils.isNotEmpty(metaCharset)) {
-                    charset = metaCharset;
-                    break;
+                    candidate = metaCharset;
+                }
+                if (candidate != null) {
+                    charset = resolveCharset(candidate);
+                    if (charset != null) {
+                        break;
+                    }
                 }
             }
         }
@@ -61,5 +66,17 @@ public abstract class CharsetUtils {
         // 3、todo use tools as cpdetector for content decode
         return charset;
     }
-    
+
+    private static String resolveCharset(String candidate) {
+        if (StringUtils.isBlank(candidate)) {
+            return null;
+        }
+        for (String token : candidate.split("[\\s,;\"']+")) {
+            if (StringUtils.isNotEmpty(token) && Charset.isSupported(token)) {
+                return token;
+            }
+        }
+        return null;
+    }
+
 }
