@@ -1,7 +1,7 @@
 ![logo](http://webmagic.io/images/logo.jpeg)
 
 
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/us.codecraft/webmagic-parent/badge.svg?subject=Maven%20Central)](https://maven-badges.herokuapp.com/maven-central/us.codecraft/webmagic-parent/)
+[![Maven Central](https://img.shields.io/maven-central/v/us.codecraft/webmagic-parent?label=Maven%20Central)](https://central.sonatype.com/artifact/us.codecraft/webmagic-parent)
 [![License](https://img.shields.io/badge/License-Apache%20License%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0.html)
 [![Build Status](https://travis-ci.org/code4craft/webmagic.png?branch=master)](https://travis-ci.org/code4craft/webmagic)
 
